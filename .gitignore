@@ -1,0 +1,7 @@
+.env.local
+.env.example
+ADMIN-SETUP.md
+PEMERIKSAAN-KONTEN.md
+README.md
+node_modules
+.next

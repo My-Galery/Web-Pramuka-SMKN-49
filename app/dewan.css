@@ -1,0 +1,77 @@
+/* =====================================================================
+   BAGAN DEWAN AMBALAN. Komponen: components/DewanAmbalan.tsx, data: lib/dewan-data.ts
+   Garis penghubung digambar murni dengan CSS (gradien latar + garis datar).
+   ===================================================================== */
+.dw { --g: #0f172a; --gw: 3px; --kiri: 25%; --kanan: 75%; position: relative; max-width: 1040px; margin: 36px auto 0; }
+.dw-grup { position: relative; display: grid; row-gap: 20px; padding: 22px 0; }
+
+/* --- Garis: kelompok tengah (satu kotak) --- */
+.dw-tengah-bawah  { background: linear-gradient(var(--g), var(--g)) calc(50% - 1.5px) 100% / var(--gw) 50% no-repeat; }
+.dw-tengah-penuh  { background: linear-gradient(var(--g), var(--g)) calc(50% - 1.5px) 0 / var(--gw) 100% no-repeat; }
+
+/* --- Garis: kelompok pasang dan tiga (garis tegak kiri-kanan menembus kotak, garis datar di atas) --- */
+.dw-pasang, .dw-tiga {
+  background-repeat: no-repeat;
+  background-image: linear-gradient(var(--g), var(--g)), linear-gradient(var(--g), var(--g));
+  background-size: var(--gw) 100%, var(--gw) 100%;
+  background-position: calc(var(--kiri) - 1.5px) 0, calc(var(--kanan) - 1.5px) 0;
+}
+.dw-pasang::before, .dw-tiga::before { content: ""; position: absolute; top: -1.5px; left: var(--kiri); right: calc(100% - var(--kanan)); height: var(--gw); background: var(--g); }
+.dw-bawah::after { content: ""; position: absolute; bottom: -1.5px; left: var(--kiri); right: calc(100% - var(--kanan)); height: var(--gw); background: var(--g); }
+/* kelompok tiga: tambah garis tegak pendek ke kotak tengah */
+.dw-tiga {
+  background-image: linear-gradient(var(--g), var(--g)), linear-gradient(var(--g), var(--g)), linear-gradient(var(--g), var(--g));
+  background-size: var(--gw) 100%, var(--gw) 100%, var(--gw) 50%;
+  background-position: calc(var(--kiri) - 1.5px) 0, calc(var(--kanan) - 1.5px) 0, calc(50% - 1.5px) 0;
+}
+.dw-tiga.dw-akhir { background-size: var(--gw) 50%, var(--gw) 50%, var(--gw) 50%; } /* garis berhenti di tengah kotak */
+
+/* --- Tata letak kotak --- */
+.dw-baris { display: grid; }
+.dw-tengah .dw-baris { place-items: center; }
+.dw-tengah .dw-kartu { width: min(280px, 64%); }
+.dw-pasang .dw-baris { grid-template-columns: 1fr 1fr; }
+.dw-tiga .dw-baris { grid-template-columns: repeat(3, 25%); justify-content: center; }
+.dw-pasang .dw-kartu { width: min(280px, calc(100% - 12px)); justify-self: center; }
+.dw-tiga .dw-kartu { width: calc(100% - 14px); justify-self: center; }
+
+/* --- Kotak yang bisa terbalik --- */
+.dw-kartu { position: relative; z-index: 1; display: block; height: 72px; perspective: 1000px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dw-kartu:focus-visible { outline: 3px solid #1f6f96; outline-offset: 5px; border-radius: 30px; }
+.dw-dalam { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(0.4, 0.2, 0.2, 1); }
+.dw-muka { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px 14px; border-radius: 30px; text-align: center; font-weight: 700; line-height: 1.2;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14); }
+.dw-depan { background: var(--warna-aksen); color: #0f172a; font-size: clamp(0.85rem, 1.5vw, 1.02rem); }
+.dw-belakang { background: #1f6f96; color: #fff; font-size: clamp(0.88rem, 1.6vw, 1.08rem); transform: rotateY(180deg); }
+.dw-kartu.terbuka .dw-dalam { transform: rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .dw-kartu:hover .dw-dalam, .dw-kartu:focus-visible .dw-dalam { transform: rotateY(180deg); }
+}
+.dw-petunjuk-sentuh { display: none; }
+@media (hover: none) { .dw-petunjuk-desktop { display: none; } .dw-petunjuk-sentuh { display: inline; } }
+
+/* --- Ponsel --- */
+@media (max-width: 640px) {
+  .dw-grup { padding: 18px 0; row-gap: 16px; }
+  .dw-kartu { height: 78px; }
+  .dw-muka { padding: 6px 8px; border-radius: 22px; }
+  .dw-depan, .dw-belakang { font-size: 0.8rem; }
+  .dw-pasang .dw-kartu { width: calc(100% - 14px); }
+  .dw-tengah .dw-kartu { width: min(240px, 70%); }
+  .dw-tiga { --kiri: 16.667%; --kanan: 83.333%; }
+  .dw-tiga .dw-baris { grid-template-columns: repeat(3, 1fr); }
+  .dw-tiga .dw-kartu { width: calc(100% - 8px); }
+  .dw-tiga .dw-depan, .dw-tiga .dw-belakang { font-size: 0.72rem; }
+}
+
+/* --- "Kurangi gerakan": ganti putaran dengan pemudaran --- */
+@media (prefers-reduced-motion: reduce) {
+  .dw-dalam { transform: none !important; transform-style: flat; }
+  .dw-muka { backface-visibility: visible; -webkit-backface-visibility: visible; transition: opacity 250ms ease; }
+  .dw-belakang { transform: none; opacity: 0; }
+  .dw-kartu.terbuka .dw-belakang { opacity: 1; } .dw-kartu.terbuka .dw-depan { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .dw-kartu:hover .dw-belakang, .dw-kartu:focus-visible .dw-belakang { opacity: 1; }
+  .dw-kartu:hover .dw-depan, .dw-kartu:focus-visible .dw-depan { opacity: 0; }
+}
