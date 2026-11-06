@@ -5,3 +5,5 @@ PEMERIKSAAN-KONTEN.md
 README.md
 node_modules
 .next
+supabase
+.gitignore
