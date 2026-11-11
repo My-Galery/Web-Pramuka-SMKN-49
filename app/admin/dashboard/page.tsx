@@ -4,6 +4,7 @@ import { db } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/auth";
 import { Card, PageHead } from "@/components/admin/ui";
 import { formatDate } from "@/lib/utils";
+import DewanAmbalan from "@/components/DewanAmbalan";
 
 async function count(table: string) {
   const { count } = await db().from(table).select("id", { count: "exact", head: true });
