@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} | ${SITE.tagline}`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   keywords: ["pramuka", "ambalan", "kepramukaan", "hacks pramuka", "sandi morse", "semaphore", "SKU", "tali temali"],
+    verification: {
+    google: "googled9ed2345b0fe77a6",   // ← tambahkan baris ini
+  },
   openGraph: { siteName: SITE.name, locale: "id_ID", type: "website" },
   robots: { index: true, follow: true },
 };
