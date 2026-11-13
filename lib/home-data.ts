@@ -12,4 +12,4 @@ export const TIMELINE = [
 export const FOTO_LATAR = "/foto/hero-latar.jpg";   // foto kegiatan lebar (landscape), di belakang garis-garis
 export const FOTO_ANGGOTA = "/foto/anggota.jpg";    // foto bersama seluruh anggota (rasio 4:3 atau 3:2)
 export const FOTO_ANGGOTA_ALT = "Foto bersama anggota ambalan";
-export const FOTO_ANGGOTA_KETERANGAN = "Keluarga besar ambalan saat [isi acara dan tahun].";
+export const FOTO_ANGGOTA_KETERANGAN = "Keluarga besar ambalan Sultan Iskandar Muda - Laksamana Malahayati SMK Negeri 49 Jakarta, tahun 2026.";
