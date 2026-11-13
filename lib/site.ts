@@ -10,7 +10,7 @@ export const SITE = {
   address: "Jl. Sarang Bango No.1, RT.6/RW.4, Marunda, Kec. Cilincing, Jkt Utara, Daerah Khusus Ibukota Jakarta 14150",
   mapEmbed: "https://maps.app.goo.gl/ZPsDt8xAGUUrqyYdA", // ganti dengan embed lokasi sanggar
   social: {
-    instagram: "https://instagram.com/ambalan.contoh",
+    instagram: "https://www.instagram.com/pramuka_49/",
     youtube: "https://youtube.com/@ambalan-contoh",
     facebook: "https://facebook.com/ambalan.contoh",
   },

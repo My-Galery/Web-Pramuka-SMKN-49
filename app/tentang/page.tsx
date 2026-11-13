@@ -20,7 +20,7 @@ export default function Tentang() {
         <section aria-labelledby="sejarah" className="grid gap-4 md:grid-cols-[1fr_2fr] md:gap-12">
           <h2 id="sejarah" className="text-2xl font-bold">Sejarah ambalan</h2>
           <p className="leading-8 text-ink-soft">
-            Ambalan ini berdiri pada tahun [tahun berdiri] sebagai wadah kegiatan kepramukaan di sekolah. Tulis di sini nama pendiri, tonggak penting, dan nama ambalan putra serta putri beserta artinya.
+            Ambalan ini berdiri pada tahun 2026 sebagai wadah kegiatan kepramukaan di sekolah. Tulis di sini nama pendiri, tonggak penting, dan nama ambalan putra serta putri beserta artinya.
           </p>
         </section>
 
