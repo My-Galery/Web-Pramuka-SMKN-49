@@ -12,6 +12,7 @@ import HideOnAdmin from "@/components/HideOnAdmin";
 import IntroSinematik from "@/components/IntroSinematik";
 import NavigationLoader from "@/components/NavigationLoader";
 import Interaktif from "@/components/Interaktif";
+import { MASTER_MEDIA } from "@/lib/media";
 import { SITE } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
     google: "googled9ed2345b0fe77a6",   // ← tambahkan baris ini
   },
   openGraph: { siteName: SITE.name, locale: "id_ID", type: "website" },
+  icons: {
+    icon: [
+      { url: MASTER_MEDIA.favicon, sizes: "any" },
+      { url: MASTER_MEDIA.icon, type: "image/png" },
+    ],
+    apple: MASTER_MEDIA.appleIcon,
+  },
   robots: { index: true, follow: true },
 };
 

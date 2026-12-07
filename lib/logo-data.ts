@@ -1,3 +1,5 @@
+import { MASTER_MEDIA } from "./media";
+
 /* Isi penjelasan logo di halaman Tentang Kami (komponen: components/MaknaLogo.tsx).
    PENTING: teks "makna" di bawah ini masih DRAF. Samakan dengan makna resmi dari perancang logo / dewan ambalan.
    - Ubah teks langsung di sini, tidak perlu menyentuh komponen.
@@ -5,7 +7,7 @@
    - Ingin menambah? Salin satu objek { nama, makna } lalu isi. */
 export const LOGO_INFO = {
   alt: "Logo Ambalan Sultan Iskandar Muda - Laksamana Malahayati, Pangkalan SMK Negeri 49 Jakarta",
-  gambar: "/logo.png",
+  gambar: MASTER_MEDIA.logo,
   keterangan: "Logo resmi ambalan",
   pengantar:
     "Setiap gambar dan warna pada logo ini menjadi pengingat bagi anggota tentang nilai dan semangat yang dijaga bersama.",

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { MASTER_MEDIA } from "./media";
 import { SITE } from "./site";
 
-// Gambar yang muncul saat tautan dibagikan (WhatsApp, Facebook, Telegram, dll.). Berkasnya: public/og-share.jpg (1200 x 630).
-// Setelah mengganti gambarnya, ubah angka "v" agar WhatsApp mengambil gambar yang baru, bukan yang tersimpan lama.
-export const OG_IMAGE = "/og-share.jpg?v=1";
+// Gambar yang muncul saat tautan dibagikan (WhatsApp, Facebook, Telegram, dll.). Berkasnya: public/master/og-share.jpg (1200 x 630).
+// Setelah mengganti gambarnya, ubah angka "v" di lib/media.ts agar WhatsApp mengambil gambar yang baru, bukan yang tersimpan lama.
+export const OG_IMAGE = MASTER_MEDIA.ogShare;
 
 type Opts = {
   title: string; description: string; path: string; keywords?: string[];

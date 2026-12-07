@@ -9,6 +9,7 @@ import { blocksToText, normalizeEmail, normalizePhone, parseBody, parseCsv, pars
 import { checkContent, type Other, type Report } from "@/lib/content-check";
 import { WARTA_CATEGORIES } from "@/lib/berita-data";
 import { HACK_CATEGORIES } from "@/lib/hacks-data";
+import { isMasterMediaUrl } from "@/lib/media";
 
 export type FormState = { error?: string; values?: Record<string, string>; report?: Report; needConfirm?: boolean; checked?: boolean };
 
@@ -143,6 +144,7 @@ export async function saveGaleri(_: FormState, fd: FormData): Promise<FormState>
     let u: URL;
     try { u = new URL(v.videoUrl); } catch { return fail("Tautan video tidak valid.", v); }
     if (u.protocol !== "https:") return fail("Tautan video harus diawali https://", v);
+    if (isMasterMediaUrl(u.pathname)) return fail("Aset master bersifat permanen dan tidak dapat ditautkan sebagai item galeri.", v);
     row.url = u.toString();
   } else if (hasFile) {
     const up = await uploadImage(file as File);
