@@ -1,7 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 
-export async function sendOtpEmail(to: string, code: string, expiresMinutes: number): Promise<void> {
+export async function sendOtpEmail(to: string, name: string, code: string, expiresMinutes: number): Promise<void> {
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
 
@@ -10,7 +10,7 @@ export async function sendOtpEmail(to: string, code: string, expiresMinutes: num
       throw new Error("GMAIL_USER atau GMAIL_APP_PASSWORD belum diatur");
     }
     console.log(`\n========================================`);
-    console.log(`[DEV MODE] KODE OTP EMAIL UNTUK: ${to}`);
+    console.log(`[DEV MODE] KODE OTP EMAIL UNTUK: ${to} (${name})`);
     console.log(`KODE: ${code}`);
     console.log(`Berlaku: ${expiresMinutes} menit`);
     console.log(`========================================\n`);
@@ -22,8 +22,8 @@ export async function sendOtpEmail(to: string, code: string, expiresMinutes: num
     auth: { user, pass },
   });
 
-  const subject = `${code} adalah kode masuk Admin Ambalan`;
-  const textContent = `Kode masuk admin Anda adalah: ${code}\nBerlaku selama ${expiresMinutes} menit.\nJangan berikan kode ini kepada siapa pun demi keamanan akun.`;
+  const subject = `${code} adalah kode masuk Admin Pramuka SMKN 49`;
+  const textContent = `Halo ${name}, kode masuk admin Anda adalah: ${code}\nBerlaku selama ${expiresMinutes} menit.\nJangan berikan kode ini kepada siapa pun demi keamanan akun.`;
 
   const htmlContent = `
 <!DOCTYPE html>
@@ -41,7 +41,7 @@ export async function sendOtpEmail(to: string, code: string, expiresMinutes: num
           <!-- Header -->
           <tr>
             <td style="padding: 28px 32px 20px; background-color: #0f172a; text-align: center;">
-              <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px;">AMBALAN LASKARMALA</h1>
+              <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px;">PRAMUKA SMKN 49</h1>
               <p style="margin: 6px 0 0; font-size: 13px; color: #94a3b8;">Verifikasi Keamanan Akses Pengelola</p>
             </td>
           </tr>
@@ -50,7 +50,7 @@ export async function sendOtpEmail(to: string, code: string, expiresMinutes: num
           <tr>
             <td style="padding: 32px;">
               <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: #334155;">
-                Halo Pengelola Situs,
+                Halo <strong>${name}</strong>,
               </p>
               <p style="margin: 0 0 24px; font-size: 14px; line-height: 1.6; color: #475569;">
                 Gunakan kode verifikasi berikut untuk melanjutkan proses masuk ke panel dashboard:
@@ -69,7 +69,7 @@ export async function sendOtpEmail(to: string, code: string, expiresMinutes: num
               <!-- Security Warning -->
               <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 14px; border-radius: 6px; margin-bottom: 20px;">
                 <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #991b1b;">
-                  <strong>Penting:</strong> Jangan pernah membagikan kode ini kepada siapa pun, termasuk pengurus ambalan lainnya.
+                  <strong>Penting:</strong> Jangan pernah membagikan kode ini kepada siapa pun, termasuk pengurus lainnya.
                 </p>
               </div>
 
@@ -83,7 +83,7 @@ export async function sendOtpEmail(to: string, code: string, expiresMinutes: num
           <tr>
             <td style="padding: 20px 32px; background-color: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
               <p style="margin: 0; font-size: 12px; color: #94a3b8;">
-                Email otomatis dari Sistem Keamanan Web Ambalan Laskar Mala.
+                Email otomatis dari Sistem Keamanan Web Pramuka SMKN 49 Jakarta.
               </p>
             </td>
           </tr>
@@ -96,10 +96,11 @@ export async function sendOtpEmail(to: string, code: string, expiresMinutes: num
   `.trim();
 
   await transporter.sendMail({
-    from: `"Ambalan Laskar Mala" <${user}>`,
+    from: `"Pramuka SMKN 49" <${user}>`,
     to,
     subject,
     text: textContent,
     html: htmlContent,
   });
 }
+

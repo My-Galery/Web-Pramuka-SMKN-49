@@ -17,9 +17,12 @@ export default function TopBar() {
   const [sekarang, setSekarang] = useState<Date | null>(null);
 
   useEffect(() => {
-    setSekarang(new Date());
+    const init = setTimeout(() => setSekarang(new Date()), 0);
     const t = setInterval(() => setSekarang(new Date()), 1000);
-    return () => clearInterval(t);
+    return () => {
+      clearTimeout(init);
+      clearInterval(t);
+    };
   }, []);
 
   const tanggal = sekarang?.toLocaleDateString("id-ID", { weekday: "long", day: "2-digit", month: "long", year: "numeric", timeZone: ZONA });

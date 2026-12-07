@@ -18,8 +18,10 @@ export default function IntroSinematik() {
 
   // Sudah pernah tampil di sesi ini? Maka tidak diputar sama sekali.
   useEffect(() => {
-    if (document.documentElement.dataset.intro === "skip") { setFase("selesai"); return; }
-    setRingkas(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    queueMicrotask(() => {
+      if (document.documentElement.dataset.intro === "skip") { setFase("selesai"); return; }
+      setRingkas(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    });
   }, []);
 
   // Selama intro: kunci gulir, nonaktifkan isi situs di belakangnya

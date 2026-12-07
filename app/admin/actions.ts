@@ -8,7 +8,7 @@ import { PENDING_COOKIE, SESSION_COOKIE, hashOtp, setCookie, sign, verify } from
 import { sendOtpEmail } from "@/lib/email";
 import { maskEmail } from "@/lib/admin-utils";
 
-export type LoginState = { error?: string; step?: "otp"; email?: string };
+export type LoginState = { error?: string; step?: "otp"; email?: string; sentAt?: number };
 
 const DUMMY_HASH = bcrypt.hashSync("kata-sandi-palsu", 10); // menyamakan waktu respons saat username tidak ada
 const MAX_FAILS = 5, LOCK_MIN = 15, OTP_MIN = 5, OTP_MAX_TRIES = 5;
@@ -48,14 +48,57 @@ export async function loginAction(_: LoginState, fd: FormData): Promise<LoginSta
   if (error) { console.error(error.message); return { error: "Terjadi kesalahan. Coba lagi." }; }
 
   try {
-    await sendOtpEmail(admin.email, code, OTP_MIN);
+    await sendOtpEmail(admin.email, admin.username, code, OTP_MIN);
   } catch (e) {
     console.error(e);
     return { error: "Token gagal dikirim ke Email. Hubungi pengelola situs." };
   }
 
-  await setCookie(PENDING_COOKIE, await sign({ cid }, `${OTP_MIN}m`), OTP_MIN * 60);
-  return { step: "otp", email: maskEmail(admin.email) };
+  await setCookie(PENDING_COOKIE, await sign({ cid, aid: admin.id }, "30m"), 30 * 60);
+  return { step: "otp", email: maskEmail(admin.email), sentAt: Date.now() };
+}
+
+export type ResendOtpResult = { ok?: boolean; error?: string; email?: string; expiredSession?: boolean };
+
+export async function resendOtpAction(): Promise<ResendOtpResult> {
+  if (!isDbConfigured()) return { error: "Database belum dikonfigurasi." };
+
+  const pending = await verify<{ cid?: string; aid?: string }>((await cookies()).get(PENDING_COOKIE)?.value);
+  if (!pending?.aid) {
+    return { error: "Sesi login habis. Masukkan username dan password lagi.", expiredSession: true };
+  }
+
+  const { data: admin } = await db().from("admins").select("*").eq("id", pending.aid).maybeSingle();
+  if (!admin) {
+    return { error: "Akun admin tidak ditemukan. Silakan masuk ulang.", expiredSession: true };
+  }
+  if (admin.locked_until && new Date(admin.locked_until) > new Date()) {
+    return { error: `Akun terkunci sementara. Coba lagi dalam ${LOCK_MIN} menit.`, expiredSession: true };
+  }
+
+  const code = String(randomInt(100000, 1000000));
+  const newCid = randomUUID();
+  await db().from("otp_challenges").delete().eq("admin_id", admin.id);
+  const { error } = await db().from("otp_challenges").insert({
+    id: newCid,
+    admin_id: admin.id,
+    code_hash: hashOtp(code, newCid),
+    expires_at: new Date(Date.now() + OTP_MIN * 60_000).toISOString(),
+  });
+  if (error) {
+    console.error(error.message);
+    return { error: "Gagal membuat token baru. Coba lagi." };
+  }
+
+  try {
+    await sendOtpEmail(admin.email, admin.username, code, OTP_MIN);
+  } catch (e) {
+    console.error(e);
+    return { error: "Token gagal dikirim ke Email. Hubungi pengelola situs." };
+  }
+
+  await setCookie(PENDING_COOKIE, await sign({ cid: newCid, aid: admin.id }, "30m"), 30 * 60);
+  return { ok: true, email: maskEmail(admin.email) };
 }
 
 export type OtpState = { error?: string; expired?: boolean };

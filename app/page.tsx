@@ -37,10 +37,14 @@ const ISI = [
 // Ikon kalender kegiatan, dipasang urut sesuai baris TIMELINE di lib/home-data.ts (baris ke-5 dan seterusnya mengulang dari awal).
 const IKON_AGENDA = [CalendarDays, Tent, Footprints, Handshake];
 
+function getDayIndex() {
+  return Math.floor(Date.now() / 86_400_000);
+}
+
 export default async function Home() {
   const [berita, hacks] = await Promise.all([getBerita(), getHacks()]);
   const [utama, ...lain] = berita.slice(0, 4);
-  const hari = Math.floor(Date.now() / 86_400_000);
+  const hari = getDayIndex();
   const catatan = hacks.length ? hacks[hari % hacks.length] : null;
 
   return (
