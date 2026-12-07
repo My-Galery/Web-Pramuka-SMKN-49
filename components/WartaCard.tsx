@@ -10,7 +10,7 @@ export default function WartaCard({ w }: { w: Warta }) {
     <article className="group relative flex h-full flex-col border-t-2 border-ink pt-5">
       <p className="text-sm font-semibold text-brand-deep">{w.category}</p>
       <h3 className={`${serif.className} mt-2 text-2xl font-medium leading-snug`}>
-        <Link href={`/berita/${w.slug}`} className="after:absolute after:inset-0 group-hover:text-brand-deep">{w.title}</Link>
+        <Link href={`/galeri/${w.slug}`} className="after:absolute after:inset-0 group-hover:text-brand-deep">{w.title}</Link>
       </h3>
       <p className="mt-3 line-clamp-3 leading-7 text-ink-soft">{w.excerpt}</p>
       <p className="mt-auto flex flex-wrap gap-x-3 pt-5 text-sm text-ink-soft">

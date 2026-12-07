@@ -69,10 +69,11 @@ export async function runSystemTest(): Promise<TestResult[]> {
       if (!u || u.includes("ambalan-contoh")) throw new Warn("Masih memakai alamat contoh. Sitemap dan metadata akan menunjuk ke domain yang salah.");
       return u;
     }, "Isi NEXT_PUBLIC_SITE_URL dengan domain asli situs.");
-    await step(G1, "Pengirim token WhatsApp (FONNTE_TOKEN)", async () => {
-      if (!process.env.FONNTE_TOKEN) throw new Warn("Kosong: mode simulasi. Token hanya tercetak di terminal, dan di produksi login akan gagal mengirim token.");
-      return "Terisi (mode kirim nyata)";
-    }, "Isi FONNTE_TOKEN dengan token perangkat dari fonnte.com sebelum situs dipublikasikan.");
+    await step(G1, "Pengirim token Email (Gmail SMTP)", async () => {
+      const u = process.env.GMAIL_USER, p = process.env.GMAIL_APP_PASSWORD;
+      if (!u || !p) throw new Warn("Kosong: mode simulasi. Token hanya tercetak di terminal dev.");
+      return `Terisi (${u})`;
+    }, "Isi GMAIL_USER dan GMAIL_APP_PASSWORD di .env.local sebelum situs dipublikasikan.");
     await step(G1, "Google Analytics (NEXT_PUBLIC_GA_ID)", async () => {
       const id = process.env.NEXT_PUBLIC_GA_ID ?? "";
       if (!id) throw new Warn("Kosong: kunjungan belum dilacak.");
@@ -101,11 +102,12 @@ export async function runSystemTest(): Promise<TestResult[]> {
       if (!data.public) throw new Warn("Bucket tidak publik: foto tidak akan tampil di situs.");
       return "Ada dan publik";
     }, "Jalankan bagian terakhir supabase/schema.sql (insert into storage.buckets) atau buat bucket publik bernama galeri.");
-    await step(G2, "Nomor WhatsApp admin yang sedang login", async () => {
-      const { data } = await db().from("admins").select("phone").eq("id", me.id).single();
-      if (!data || !/^628\d{8,12}$/.test(data.phone)) throw new Error("Format nomor tidak valid.");
-      return `${data.phone.slice(0, 4)}••••${data.phone.slice(-3)}`;
-    }, "Buat ulang admin dengan nomor yang benar (npm run admin:create).");
+    await step(G2, "Email admin yang sedang login", async () => {
+      const { data } = await db().from("admins").select("email").eq("id", me.id).single();
+      if (!data?.email) throw new Error("Format email tidak valid.");
+      const [usr, dom] = data.email.split("@");
+      return `${usr.slice(0, 2)}••••@${dom}`;
+    }, "Buat ulang admin dengan email yang benar (npm run admin:create).");
 
     // ---------- 3. Autentikasi ----------
     const G3 = "3. Sesi dan token";

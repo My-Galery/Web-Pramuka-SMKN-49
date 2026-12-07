@@ -143,7 +143,7 @@ export function AdminForm() {
     <form action={formAction}><Card className="grid max-w-xl gap-4">
       <Field label="Username" name="username" defaultValue={d("username")} />
       <Field label="Password sementara" name="password" type="password" hint="Minimal 10 karakter. Sampaikan langsung ke admin baru." />
-      <Field label="Nomor WhatsApp (penerima token masuk)" name="phone" type="tel" defaultValue={d("phone")} hint="Contoh: 081234567890" />
+      <Field label="Alamat email (penerima token masuk)" name="email" type="email" defaultValue={d("email")} hint="Contoh: admin@gmail.com" />
       <ErrorNote error={s.error} />
       <div><button disabled={pending} className="btn btn-primary disabled:opacity-60">{pending ? "Menyimpan…" : "Tambah admin"}</button></div>
     </Card></form>

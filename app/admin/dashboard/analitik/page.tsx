@@ -48,7 +48,7 @@ export default function Analitik() {
       <h2 className="mb-3 mt-8 font-bold">Cara melihat yang paling sering dikunjungi</h2>
       <Card>
         <ul className="list-disc space-y-2 pl-5 text-sm leading-7">
-          <li><strong>Berita terpopuler:</strong> Laporan &gt; Keterlibatan &gt; <em>Halaman dan layar</em>. Cari alamat yang diawali <code>/berita/</code>. Tidak perlu dimensi khusus.</li>
+          <li><strong>Berita terpopuler:</strong> Laporan &gt; Keterlibatan &gt; <em>Halaman dan layar</em>. Cari alamat yang diawali <code>/galeri/</code>. Tidak perlu dimensi khusus.</li>
           <li><strong>Hack terpopuler:</strong> Jelajahi (Explore) &gt; <em>Formulir bebas</em>. Baris: <em>Judul hack</em>. Nilai: <em>Jumlah peristiwa</em>. Filter peristiwa: <code>lihat_hack</code> atau <code>salin_hack</code>.</li>
           <li><strong>Pengunjung real-time:</strong> Laporan &gt; Real-time, berguna untuk memastikan pelacakan sudah berjalan.</li>
         </ul>

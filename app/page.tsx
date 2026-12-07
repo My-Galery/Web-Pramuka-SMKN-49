@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Newsreader } from "next/font/google";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays, Compass, Footprints, Handshake, HeartPulse, Link2, Radio, Tent } from "lucide-react";
+import DaftarIkon from "@/components/home/DaftarIkon";
 import { Contours } from "@/components/home/Map";
 import { getBerita, getHacks } from "@/lib/content";
 import { HACK_CATEGORIES } from "@/lib/hacks-data";
@@ -25,12 +26,16 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+// Ikon tiap bab buku saku. Ganti nama ikon di sini dan di baris import lucide-react di atas (daftar: https://lucide.dev/icons).
 const ISI = [
-  { no: "01", title: "Sandi & Isyarat", note: "Morse, semaphore, dan trik menghafalnya.", href: "/hacks" },
-  { no: "02", title: "Tali Temali", note: "Simpul dan rumus dasar pionering.", href: "/hacks" },
-  { no: "03", title: "Navigasi Darat", note: "Azimuth, kompas, dan mengukur dengan bayangan.", href: "/hacks" },
-  { no: "04", title: "P3K & Survival", note: "Urutan DRSABC dan simulasi tersesat.", href: "/hacks" },
+  { icon: Radio, title: "Sandi & Isyarat", note: "Morse, semaphore, dan trik menghafalnya.", href: "/hacks" },
+  { icon: Link2, title: "Tali Temali", note: "Simpul dan rumus dasar pionering.", href: "/hacks" },
+  { icon: Compass, title: "Navigasi Darat", note: "Azimuth, kompas, dan mengukur dengan bayangan.", href: "/hacks" },
+  { icon: HeartPulse, title: "P3K & Survival", note: "Urutan DRSABC dan simulasi tersesat.", href: "/hacks" },
 ];
+
+// Ikon kalender kegiatan, dipasang urut sesuai baris TIMELINE di lib/home-data.ts (baris ke-5 dan seterusnya mengulang dari awal).
+const IKON_AGENDA = [CalendarDays, Tent, Footprints, Handshake];
 
 export default async function Home() {
   const [berita, hacks] = await Promise.all([getBerita(), getHacks()]);
@@ -55,7 +60,7 @@ export default async function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link href="/hacks" className="btn btn-primary">Buka buku saku</Link>
-              <Link href="/berita" className={`inline-flex items-center gap-1.5 font-semibold ${LINK}`}>
+              <Link href="/galeri#berita" className={`inline-flex items-center gap-1.5 font-semibold ${LINK}`}>
                 Baca warta terbaru <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
@@ -71,24 +76,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Daftar isi */}
-      <section className="container-page grid gap-10 py-20 lg:grid-cols-[1fr_2fr]" aria-labelledby="h-isi">
-        <div>
-          <h2 id="h-isi" className={`${SERIF} text-3xl font-medium tracking-tight sm:text-4xl`}>Isi buku saku</h2>
-          <p className="mt-3 max-w-xs leading-7 text-ink-soft">Empat bab yang paling sering dipakai saat latihan dan ujian, bisa dicari, disalin, dan dicetak.</p>
-        </div>
-        <ol className="border-b border-ink/20">
-          {ISI.map((i) => (
-            <li key={i.no}>
-              <Link href={i.href} className="group grid grid-cols-[2.6rem_1fr_auto] items-baseline gap-4 border-t border-ink/20 px-2 py-5 transition-colors hover:bg-brand-tint/70">
-                <span className={`${SERIF} text-2xl text-[#A44A24]`}>{i.no}</span>
-                <span><span className="block text-lg font-bold">{i.title}</span><span className="text-sm text-ink-soft">{i.note}</span></span>
-                <ArrowRight size={18} className="self-center transition-transform group-hover:translate-x-1" aria-hidden />
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
+      {/* Isi buku saku */}
+      <DaftarIkon
+        id="h-isi" eyebrow="Hacks Kepramukaan" title="Isi buku saku"
+        intro="Empat bab yang paling sering dipakai saat latihan dan ujian, bisa dicari, disalin, dan dicetak."
+        items={ISI}
+        footer={<Link href="/hacks" className="inline-flex items-center gap-2 font-bold text-brand-deep hover:underline">Buka buku saku <ArrowRight size={16} aria-hidden /></Link>}
+      />
 
       {/* Catatan hari ini */}
       {catatan && (
@@ -118,7 +112,7 @@ export default async function Home() {
         <section className="container-page py-20" aria-labelledby="h-warta">
           <div className="flex items-end justify-between gap-4">
             <h2 id="h-warta" className={`${SERIF} text-3xl font-medium tracking-tight sm:text-4xl`}>Warta terbaru</h2>
-            <Link href="/berita" className={`inline-flex items-center gap-1.5 text-sm font-semibold ${LINK}`}>Semua warta <ArrowRight size={14} aria-hidden /></Link>
+            <Link href="/galeri#berita" className={`inline-flex items-center gap-1.5 text-sm font-semibold ${LINK}`}>Semua warta <ArrowRight size={14} aria-hidden /></Link>
           </div>
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
             <article className="group relative">
@@ -128,7 +122,7 @@ export default async function Home() {
               </div>
               <p className="mt-5 text-sm text-ink-soft">{formatDate(utama.date)}</p>
               <h3 className={`${SERIF} mt-2 text-3xl font-medium leading-tight`}>
-                <Link href={`/berita/${utama.slug}`} className="after:absolute after:inset-0 group-hover:text-brand-deep">{utama.title}</Link>
+                <Link href={`/galeri/${utama.slug}`} className="after:absolute after:inset-0 group-hover:text-brand-deep">{utama.title}</Link>
               </h3>
               <p className="mt-3 max-w-xl leading-7 text-ink-soft">{utama.excerpt}</p>
             </article>
@@ -136,7 +130,7 @@ export default async function Home() {
               <ul className="self-start border-b border-ink/20">
                 {lain.map((w) => (
                   <li key={w.slug}>
-                    <Link href={`/berita/${w.slug}`} className="grid grid-cols-[3.6rem_1fr] gap-4 border-t border-ink/20 py-5 transition-colors hover:bg-brand-tint/70">
+                    <Link href={`/galeri/${w.slug}`} className="grid grid-cols-[3.6rem_1fr] gap-4 border-t border-ink/20 py-5 transition-colors hover:bg-brand-tint/70">
                       <span className="text-center leading-none">
                         <span className={`${SERIF} block text-4xl`}>{Number(w.date.slice(8, 10))}</span>
                         <span className="mt-1 block text-xs text-ink-soft">{BULAN[Number(w.date.slice(5, 7)) - 1]}</span>
@@ -155,23 +149,11 @@ export default async function Home() {
       )}
 
       {/* Kalender kegiatan */}
-      <section className="border-t border-ink/15 bg-surface" aria-labelledby="h-kalender">
-        <div className="container-page py-16">
-          <h2 id="h-kalender" className={`${SERIF} text-3xl font-medium tracking-tight sm:text-4xl`}>Kalender kegiatan</h2>
-          <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-            {TIMELINE.map((t, i) => (
-              <li key={`${i}-${t.when}`} className="relative border-t-2 border-ink pb-8 pt-6">
-                <span aria-hidden className="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-[#A44A24] ring-4 ring-surface" />
-                <p className={`${SERIF} text-xl font-medium`}>{t.when}</p>
-                <p className="mt-1.5 leading-7 text-ink-soft">{t.what}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 text-sm text-ink-soft">
-            Ada koreksi materi atau usulan topik? Sampaikan lewat <Link href="/kontak" className={`font-semibold ${LINK}`}>halaman kontak</Link>.
-          </p>
-        </div>
-      </section>
+      <DaftarIkon
+        id="h-kalender" className="border-t border-ink/15 bg-surface" eyebrow="Agenda ambalan" title="Kalender kegiatan"
+        items={TIMELINE.map((t, i) => ({ icon: IKON_AGENDA[i % IKON_AGENDA.length], title: t.when, note: t.what }))}
+        footer={<p className="text-sm text-ink-soft">Ada koreksi materi atau usulan topik? Sampaikan lewat <Link href="/kontak" className={`font-semibold ${LINK}`}>halaman kontak</Link>.</p>}
+      />
     </div>
   );
 }

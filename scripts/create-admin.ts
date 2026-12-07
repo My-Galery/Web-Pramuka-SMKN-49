@@ -1,6 +1,6 @@
 // Membuat admin utama (owner).
 // Cara 1 (interaktif):  npm run admin:create
-// Cara 2 (tanpa tanya): npm run admin:create -- --username=ridho --phone=081234567890 --password=KataSandiPanjang123
+// Cara 2 (tanpa tanya): npm run admin:create -- --username=ridho --email=admin@gmail.com --password=KataSandiPanjang123
 import { createClient } from "@supabase/supabase-js";
 import bcrypt from "bcryptjs";
 import readline from "node:readline";
@@ -25,7 +25,7 @@ function getRl() {
     if (!finished) {
       console.error("\nInput tertutup sebelum selesai, jadi proses dihentikan.");
       console.error("Coba jalankan di terminal biasa (bukan 'JavaScript Debug Terminal'), atau pakai cara tanpa tanya:");
-      console.error("npm run admin:create -- --username=NAMA --phone=08xxxxxxxxxx --password=PASSWORD_MIN_10_KARAKTER");
+      console.error("npm run admin:create -- --username=NAMA --email=EMAIL@EXAMPLE.COM --password=PASSWORD_MIN_10_KARAKTER");
       process.exit(1);
     }
   });
@@ -37,10 +37,10 @@ const ask = (label: string, prompt: string) => new Promise<string>((resolve) => 
   getRl().question(prompt, (a) => resolve(a.trim()));
 });
 
-function normalizePhone(input: string) {
-  let d = input.replace(/\D/g, "");
-  if (d.startsWith("0")) d = "62" + d.slice(1); else if (d.startsWith("8")) d = "62" + d;
-  return /^628\d{8,12}$/.test(d) ? d : null;
+function normalizeEmail(input: string) {
+  const email = input.trim().toLowerCase();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email) ? email : null;
 }
 
 (async () => {
@@ -48,15 +48,15 @@ function normalizePhone(input: string) {
   if (!/^[a-z0-9_.-]{3,30}$/.test(username)) throw new Error("Username 3–30 karakter: huruf kecil, angka, titik, strip, garis bawah.");
   const password = await ask("password", "Password (minimal 10 karakter; terlihat saat diketik): ");
   if (password.length < 10) throw new Error("Password minimal 10 karakter.");
-  const phone = normalizePhone(await ask("phone", "Nomor WhatsApp penerima token (contoh 081234567890): "));
-  if (!phone) throw new Error("Nomor WhatsApp tidak valid.");
+  const email = normalizeEmail(await ask("email", "Alamat email penerima token (contoh admin@gmail.com): "));
+  if (!email) throw new Error("Alamat email tidak valid.");
 
   const supabase = createClient(url, key, { auth: { persistSession: false } });
   const { error } = await supabase.from("admins").insert({
-    username, phone, password_hash: await bcrypt.hash(password, 12), role: "owner",
+    username, email, password_hash: await bcrypt.hash(password, 12), role: "owner",
   });
-  if (error) throw new Error(error.code === "23505" ? "Username sudah ada." : error.message);
-  console.log(`\nBERHASIL: admin utama "${username}" dibuat. Token masuk akan dikirim ke ${phone}.`);
+  if (error) throw new Error(error.code === "23505" ? "Username atau email sudah ada." : error.message);
+  console.log(`\nBERHASIL: admin utama "${username}" dibuat. Token masuk akan dikirim ke ${email}.`);
   console.log("Sebaiknya bersihkan layar terminal (ketik: cls) karena password tadi terlihat.");
 })()
   .catch((e) => { console.error("\nGagal:", e.message); process.exitCode = 1; })

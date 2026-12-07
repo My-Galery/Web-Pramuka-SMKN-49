@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { randomUUID } from "crypto";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/supabase";
-import { blocksToText, normalizePhone, parseBody, parseCsv, parseLines, slugify } from "@/lib/admin-utils";
+import { blocksToText, normalizeEmail, normalizePhone, parseBody, parseCsv, parseLines, slugify } from "@/lib/admin-utils";
 import { checkContent, type Other, type Report } from "@/lib/content-check";
 import { WARTA_CATEGORIES } from "@/lib/berita-data";
 import { HACK_CATEGORIES } from "@/lib/hacks-data";
@@ -162,16 +162,16 @@ export async function saveGaleri(_: FormState, fd: FormData): Promise<FormState>
 export async function addAdmin(_: FormState, fd: FormData): Promise<FormState> {
   const me = await requireAdmin();
   if (me.role !== "owner") return fail("Hanya admin utama yang boleh menambah admin.");
-  const v = collect(fd, ["username", "phone"]);
+  const v = collect(fd, ["username", "email"]);
   const password = String(fd.get("password") ?? "");
   const username = v.username.toLowerCase();
-  const phone = normalizePhone(v.phone);
+  const email = normalizeEmail(v.email);
   if (!/^[a-z0-9_.-]{3,30}$/.test(username)) return fail("Username 3–30 karakter: huruf kecil, angka, titik, strip, garis bawah.", v);
   if (password.length < 10) return fail("Password minimal 10 karakter.", v);
-  if (!phone) return fail("Nomor WhatsApp tidak valid. Contoh: 081234567890", v);
+  if (!email) return fail("Alamat email tidak valid. Contoh: admin@gmail.com", v);
 
-  const { error } = await db().from("admins").insert({ username, phone, password_hash: await bcrypt.hash(password, 12), role: "admin" });
-  if (error) return fail(error.code === "23505" ? "Username sudah dipakai." : GENERIC, v);
+  const { error } = await db().from("admins").insert({ username, email, password_hash: await bcrypt.hash(password, 12), role: "admin" });
+  if (error) return fail(error.code === "23505" ? "Username atau email sudah dipakai." : GENERIC, v);
   revalidatePath("/admin/dashboard/pengguna");
   redirect("/admin/dashboard/pengguna?saved=1");
 }

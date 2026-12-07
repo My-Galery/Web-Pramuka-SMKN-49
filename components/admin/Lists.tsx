@@ -60,12 +60,12 @@ export function DataTable({ rows, table, editBase }: { rows: Row[]; table: strin
   );
 }
 
-export function AdminList({ admins }: { admins: { id: string; username: string; phone: string; role: string }[] }) {
+export function AdminList({ admins }: { admins: { id: string; username: string; email: string; role: string }[] }) {
   return (
     <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
       {admins.map((a) => (
         <li key={a.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
-          <span><span className="font-semibold">{a.username}</span> <span className="text-ink-soft">· {a.phone} · {a.role === "owner" ? "admin utama" : "admin"}</span></span>
+          <span><span className="font-semibold">{a.username}</span> <span className="text-ink-soft">· {a.email} · {a.role === "owner" ? "admin utama" : "admin"}</span></span>
           {a.role !== "owner" && <DeleteButton id={a.id} action={deleteAdmin} />}
         </li>
       ))}

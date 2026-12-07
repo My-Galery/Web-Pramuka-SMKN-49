@@ -6,9 +6,9 @@ import { getBerita } from "@/lib/content";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "/tentang", "/hacks", "/berita", "/galeri", "/kontak"].map((p) => ({
-    url: `${SITE.url}${p}`, changeFrequency: "weekly" as const, priority: p === "/hacks" || p === "/berita" ? 0.9 : 0.6,
+  const pages = ["", "/tentang", "/hacks", "/galeri", "/dewan", "/kontak"].map((p) => ({
+    url: `${SITE.url}${p}`, changeFrequency: "weekly" as const, priority: p === "/hacks" || p === "/galeri" ? 0.9 : 0.6,
   }));
-  const posts = (await getBerita()).map((w) => ({ url: `${SITE.url}/berita/${w.slug}`, lastModified: w.date, priority: 0.8 }));
+  const posts = (await getBerita()).map((w) => ({ url: `${SITE.url}/galeri/${w.slug}`, lastModified: w.date, priority: 0.8 }));
   return [...pages, ...posts];
 }

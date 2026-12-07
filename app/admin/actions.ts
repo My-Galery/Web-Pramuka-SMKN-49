@@ -5,10 +5,10 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db, isDbConfigured } from "@/lib/supabase";
 import { PENDING_COOKIE, SESSION_COOKIE, hashOtp, setCookie, sign, verify } from "@/lib/auth";
-import { sendWhatsApp } from "@/lib/whatsapp";
-import { maskPhone } from "@/lib/admin-utils";
+import { sendOtpEmail } from "@/lib/email";
+import { maskEmail } from "@/lib/admin-utils";
 
-export type LoginState = { error?: string; step?: "otp"; phone?: string };
+export type LoginState = { error?: string; step?: "otp"; email?: string };
 
 const DUMMY_HASH = bcrypt.hashSync("kata-sandi-palsu", 10); // menyamakan waktu respons saat username tidak ada
 const MAX_FAILS = 5, LOCK_MIN = 15, OTP_MIN = 5, OTP_MAX_TRIES = 5;
@@ -48,14 +48,14 @@ export async function loginAction(_: LoginState, fd: FormData): Promise<LoginSta
   if (error) { console.error(error.message); return { error: "Terjadi kesalahan. Coba lagi." }; }
 
   try {
-    await sendWhatsApp(admin.phone, `Kode masuk admin: *${code}*\nBerlaku ${OTP_MIN} menit. Jangan bagikan kode ini kepada siapa pun.`);
+    await sendOtpEmail(admin.email, code, OTP_MIN);
   } catch (e) {
     console.error(e);
-    return { error: "Token gagal dikirim ke WhatsApp. Hubungi pengelola situs." };
+    return { error: "Token gagal dikirim ke Email. Hubungi pengelola situs." };
   }
 
   await setCookie(PENDING_COOKIE, await sign({ cid }, `${OTP_MIN}m`), OTP_MIN * 60);
-  return { step: "otp", phone: maskPhone(admin.phone) };
+  return { step: "otp", email: maskEmail(admin.email) };
 }
 
 export type OtpState = { error?: string; expired?: boolean };

@@ -47,7 +47,7 @@ export default function BeritaClient({ items }: { items: Warta[] }) {
             <article className="group relative">
               <p className="text-sm font-semibold text-brand-deep">{lead.category}</p>
               <h2 className={`${serif.className} mt-3 text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl`}>
-                <Link href={`/berita/${lead.slug}`} className="after:absolute after:inset-0 group-hover:text-brand-deep">{lead.title}</Link>
+                <Link href={`/galeri/${lead.slug}`} className="after:absolute after:inset-0 group-hover:text-brand-deep">{lead.title}</Link>
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-soft">{lead.excerpt}</p>
               <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
@@ -64,7 +64,7 @@ export default function BeritaClient({ items }: { items: Warta[] }) {
               <ul className="self-start border-b border-ink/20">
                 {side.map((w) => (
                   <li key={w.slug}>
-                    <Link href={`/berita/${w.slug}`} className="grid grid-cols-[3.6rem_1fr] gap-4 border-t border-ink/20 py-5 transition-colors hover:bg-brand-tint/70">
+                    <Link href={`/galeri/${w.slug}`} className="grid grid-cols-[3.6rem_1fr] gap-4 border-t border-ink/20 py-5 transition-colors hover:bg-brand-tint/70">
                       <span className="text-center leading-none">
                         <span className={`${serif.className} block text-4xl`}>{Number(w.date.slice(8, 10))}</span>
                         <span className="mt-1 block text-xs text-ink-soft">{BULAN[Number(w.date.slice(5, 7)) - 1]}</span>

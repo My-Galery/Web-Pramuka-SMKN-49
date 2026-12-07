@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60; // uji memakan waktu; berlaku di hosting yang membatasi durasi
 
 const MANUAL = [
-  "Masuk lewat /admin dengan username dan password, lalu pastikan token 6 angka benar-benar tiba di WhatsApp admin (uji otomatis tidak mengirim pesan).",
+  "Masuk lewat /admin dengan username dan password, lalu pastikan token 6 angka benar-benar tiba di email admin (uji otomatis tidak mengirim pesan).",
   "Masukkan token yang salah sampai 5 kali, pastikan ditolak. Tunggu 5 menit, token lama harus kedaluwarsa.",
   "Buka situs di ponsel dan periksa tampilan beranda, Hacks, Berita, dan menu.",
   "Buka Google Analytics > Laporan > Real-time lalu buka halaman Hacks di tab lain. Pastikan kunjungan muncul, dan salin satu hack untuk melihat peristiwa salin_hack.",

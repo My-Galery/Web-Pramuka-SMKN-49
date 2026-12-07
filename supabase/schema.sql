@@ -3,7 +3,8 @@ create table if not exists admins (
   id uuid primary key default gen_random_uuid(),
   username text unique not null,
   password_hash text not null,
-  phone text not null,
+  email text unique not null,
+  phone text,                                  -- nomor kontak sekunder (opsional)
   role text not null default 'admin',          -- 'owner' boleh mengelola admin lain
   failed_attempts int not null default 0,
   locked_until timestamptz,

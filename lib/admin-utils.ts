@@ -22,6 +22,19 @@ export function parseBody(text: string): Block[] {
 export const parseLines = (t: string) => t.split("\n").map((l) => l.trim()).filter(Boolean);
 export const parseCsv = (t: string) => t.split(",").map((l) => l.trim().toLowerCase()).filter(Boolean).slice(0, 12);
 
+export function normalizeEmail(input: string): string | null {
+  const email = input.trim().toLowerCase();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email) ? email : null;
+}
+
+export function maskEmail(email: string): string {
+  if (!email || !email.includes("@")) return email;
+  const [user, domain] = email.split("@");
+  if (user.length <= 2) return `${user.charAt(0)}*@${domain}`;
+  return `${user.slice(0, 2)}${"*".repeat(Math.min(user.length - 2, 5))}@${domain}`;
+}
+
 export function normalizePhone(input: string): string | null {
   let d = input.replace(/\D/g, "");
   if (d.startsWith("0")) d = "62" + d.slice(1);

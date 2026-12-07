@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { Lock, MessageCircle } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 import { loginAction, verifyOtpAction, type LoginState, type OtpState } from "./actions";
 
 export default function LoginClient() {
@@ -37,9 +37,9 @@ export default function LoginClient() {
       {showOtp && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-labelledby="otp-title">
           <form action={otpForm} className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-brand-deep"><MessageCircle size={20} aria-hidden /></span>
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-brand-deep"><Mail size={20} aria-hidden /></span>
             <h2 id="otp-title" className="mt-4 text-xl font-extrabold">Masukkan token</h2>
-            <p className="mt-1 text-sm text-ink-soft">Kode 6 angka sudah dikirim lewat WhatsApp ke {login.phone}. Berlaku 5 menit.</p>
+            <p className="mt-1 text-sm text-ink-soft">Kode 6 angka sudah dikirim ke email {login.email}. Berlaku 5 menit.</p>
             <label htmlFor="code" className="sr-only">Token</label>
             <input ref={codeRef} id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required
               className="mt-5 w-full rounded-xl border border-slate-300 px-4 py-3 text-center text-2xl font-bold tracking-[0.5em] focus:border-brand-deep" />

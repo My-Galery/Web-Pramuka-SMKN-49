@@ -7,7 +7,7 @@ export default async function BeritaAdmin({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const { data } = await db().from("berita").select("id,slug,title,category,date").order("date", { ascending: false });
   const rows = (data ?? []).map((r: { id: string; slug: string; title: string; category: string; date: string }) => ({
-    id: r.id, title: r.title, badge: r.category, date: formatDate(r.date), viewHref: `/berita/${r.slug}`,
+    id: r.id, title: r.title, badge: r.category, date: formatDate(r.date), viewHref: `/galeri/${r.slug}`,
   }));
   return (
     <>

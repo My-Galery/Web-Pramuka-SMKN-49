@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const w = await getWartaBySlug(slug);
   if (!w) return { title: "Warta tidak ditemukan" };
   return buildMetadata({
-    title: w.title, description: w.excerpt, path: `/berita/${w.slug}`,
+    title: w.title, description: w.excerpt, path: `/galeri/${w.slug}`,
     keywords: [...w.tags, w.category.toLowerCase(), "warta pramuka"], type: "article", publishedTime: w.date,
   });
 }
@@ -42,21 +42,21 @@ export default async function WartaDetail({ params }: Props) {
         datePublished: w.date, dateModified: w.date, inLanguage: "id-ID", keywords: w.tags.join(", "),
         author: { "@type": "Person", name: w.author },
         publisher: { "@type": "Organization", name: SITE.fullName },
-        mainEntityOfPage: `${SITE.url}/berita/${w.slug}`,
+        mainEntityOfPage: `${SITE.url}/galeri/${w.slug}`,
       }} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
-          { "@type": "ListItem", position: 2, name: "Berita", item: `${SITE.url}/berita` },
-          { "@type": "ListItem", position: 3, name: w.title, item: `${SITE.url}/berita/${w.slug}` },
+          { "@type": "ListItem", position: 2, name: "Galeri", item: `${SITE.url}/galeri` },
+          { "@type": "ListItem", position: 3, name: w.title, item: `${SITE.url}/galeri/${w.slug}` },
         ],
       }} />
 
       <article className="container-page py-12">
         <TrackEvent name="baca_berita" params={{ berita_slug: w.slug, berita_judul: w.title, kategori: w.category }} />
         <nav aria-label="Breadcrumb" className="mb-6">
-          <Link href="/berita" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-deep hover:underline">
+          <Link href="/galeri#berita" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-deep hover:underline">
             <ChevronLeft size={16} aria-hidden />Semua warta
           </Link>
         </nav>
