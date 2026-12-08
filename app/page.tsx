@@ -60,12 +60,12 @@ export default async function Home() {
             <h1 className={`${SERIF} text-5xl font-medium leading-[1.05] tracking-tight sm:text-7xl`}>{SITE.name}</h1>
             <p className={`${SERIF} mt-3 text-2xl italic text-ink-soft`}>{SITE.tagline}</p>
             <p className="mt-6 max-w-lg text-lg leading-8 text-ink-soft">
-              Warta kegiatan dan catatan belajar dari {SITE.fullName}: sandi, tali temali, navigasi darat, dan P3K, disusun agar mudah dibawa ke lapangan.
+              Galeri dan Catatan kegiatan {SITE.fullName}. Sebuah ambalan dalam SMK yang tidak hanya mengajarkan teori kepramukaan, namun juga solidaritas dan kerja sama.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <Link href="/hacks" className="btn btn-primary">Buka buku saku</Link>
-              <Link href="/galeri#berita" className={`inline-flex items-center gap-1.5 font-semibold ${LINK}`}>
-                Baca warta terbaru <ArrowRight size={16} aria-hidden />
+              <Link href="/hacks" className="btn btn-primary">Cek Hacks terbaru</Link>
+              <Link href="/tentang" className={`inline-flex items-center gap-1.5 font-semibold ${LINK}`}>
+                Tentang Pramuka 49 <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
           </div>
