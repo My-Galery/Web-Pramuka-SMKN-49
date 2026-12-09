@@ -18,7 +18,7 @@ export const SITE = {
   mapEmbed: "https://maps.app.goo.gl/ZPsDt8xAGUUrqyYdA", // ganti dengan embed lokasi sanggar
   social: {
     instagram: "https://www.instagram.com/pramuka_49/",
-    youtube: "https://youtube.com/@ambalan-contoh",
+    youtube: "https://www.youtube.com/@Laskarmala49",
     facebook: "https://facebook.com/ambalan.contoh",
   },
 };
